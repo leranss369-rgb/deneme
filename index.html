@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="3D baskı ürünleri - Modern ve şık tasarımlar" />
+  <meta name="keywords" content="3d baskı, 3d printing, ürünler, tasarım" />
+  <meta name="author" content="3D Baskı Ürünlerim" />
+  
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3D Baskı Ürünlerim" />
+  <meta property="og:description" content="Modern ve şık 3D baskı ürünleri" />
+  
+  <title>3D Baskı Ürünlerim - Modern Tasarımlar</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23d8a44a'/%3E%3C/svg%3E" />
+  
+  <style>
+    :root {
+      --bg: #050505;
+      --text: #f7f7f8;
+      --muted: #9a9ca5;
+      --line: rgba(255,255,255,.08);
+      --gold: #d8a44a;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 24px;
+      --max: 1180px;
+    }
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html { 
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top, rgba(216,164,74,.08), transparent 18%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { 
+      color: inherit; 
+      text-decoration: none;
+    }
+    img { 
+      width: 100%; 
+      display: block;
+    }
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(5,5,5,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #f3d08d);
+      box-shadow: 0 0 20px rgba(216,164,74,.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .96rem;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(216,164,74,.28);
+      background: rgba(255,255,255,.02);
+      color: var(--text);
+      font-weight: 600;
+      transition: .2s ease;
+    }
+    .nav-btn:hover {
+      background: rgba(216,164,74,.15);
+      border-color: rgba(216,164,74,.45);
+    }
+    .admin-badge {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: rgba(216,164,74,.1);
+      border: 1px solid rgba(216,164,74,.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: .2s ease;
+      z-index: 100;
+      font-size: 1.3rem;
+    }
+    .admin-badge:hover {
+      background: rgba(216,164,74,.2);
+      transform: scale(1.1);
+    }
+    .hero {
+      padding: 72px 0 30px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--line);
+      color: #d8d9de;
+      font-size: .9rem;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 6vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: -1.2px;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 16px auto 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .toolbar {
+      max-width: 760px;
+      margin: 34px auto 0;
+      display: grid;
+      gap: 14px;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 16px;
+      min-height: 54px;
+    }
+    .search input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--text);
+      font-size: .98rem;
+    }
+    .search input::placeholder { color: #777b86; }
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: #d3d5dc;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: .2s ease;
+      font-size: .92rem;
+    }
+    .filter.active,
+    .filter:hover {
+      background: #f2f2f3;
+      color: #111216;
+      border-color: #f2f2f3;
+    }
+    .products {
+      padding: 36px 0 52px;
+    }
+    .products.hidden {
+      display: none;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(216,164,74,.28);
+      box-shadow: 0 22px 55px rgba(0,0,0,.42);
+    }
+    .product-card.hidden { display: none; }
+    .delete-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: rgba(255,59,48,.9);
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: .2s ease;
+    }
+    .delete-btn:hover {
+      background: rgb(255,59,48);
+      transform: scale(1.1);
+    }
+    .admin-mode .delete-btn {
+      display: flex;
+    }
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(216,164,74,.30), transparent 18%),
+        radial-gradient(circle at top right, rgba(122,150,255,.15), transparent 16%),
+        linear-gradient(180deg, #121317, #090909 70%);
+    }
+    .product-media img {
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      opacity: .7;
+    }
+    .product-logo {
+      position: absolute;
+      inset: auto auto 26px 24px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+      color: #f2f2f3;
+      text-shadow: 0 6px 18px rgba(0,0,0,.45);
+    }
+    .product-body {
+      padding: 16px 16px 18px;
+    }
+    .product-category {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 6px;
+      text-transform: capitalize;
+    }
+    .product-title {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+    }
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 14px;
+    }
+    .price-wrap {
+      display: flex;
+      align-items: end;
+      gap: 5px;
+    }
+    .price {
+      font-size: 1.85rem;
+      line-height: 1;
+      font-weight: 800;
+      color: #fff;
+    }
+    .unit {
+      color: var(--muted);
+      font-size: .95rem;
+      padding-bottom: 2px;
+    }
+    .arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f1f1f3;
+      background: rgba(255,255,255,.02);
+      flex-shrink: 0;
+      transition: .2s ease;
+    }
+    .arrow-btn:hover {
+      background: rgba(216,164,74,.15);
+      border-color: rgba(216,164,74,.45);
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 0 0;
+    }
+    
+    .product-detail {
+      display: none;
+      padding: 36px 0 52px;
+    }
+    .product-detail.active {
+      display: block;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 32px;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+    .back-btn:hover {
+      color: var(--text);
+    }
+    .detail-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .detail-image {
+      position: sticky;
+      top: 100px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .detail-info {
+      padding: 20px 0;
+    }
+    .detail-category {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(216,164,74,.12);
+      border: 1px solid rgba(216,164,74,.25);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: .88rem;
+      margin-bottom: 16px;
+    }
+    .detail-title {
+      font-size: 2.8rem;
+      margin: 0 0 16px;
+      line-height: 1.1;
+    }
+    .detail-description {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .detail-price {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .detail-price-unit {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+    .detail-features {
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .detail-features h3 {
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: .98rem;
+    }
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+    .feature-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(216,164,74,.15);
+      border: 1px solid rgba(216,164,74,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: .75rem;
+      flex-shrink: 0;
+    }
+    .buy-btn {
+      width: 100%;
+      min-height: 56px;
+      background: linear-gradient(135deg, var(--gold), #f0cb82);
+      color: #111;
+      border: 0;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(216,164,74,.35);
+    }
+    
+    .admin-panel {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.90);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 40px 20px;
+    }
+    .admin-panel.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-container {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 700px;
+      width: 100%;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .admin-header h2 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .close-admin {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s ease;
+    }
+    .close-admin:hover {
+      background: rgba(255,59,48,.2);
+      border-color: rgba(255,59,48,.4);
+    }
+    .login-form, .admin-content {
+      display: none;
+    }
+    .login-form.active, .admin-content.active {
+      display: block;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: .95rem;
+      outline: 0;
+      transition: .2s ease;
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(216,164,74,.4);
+      background: rgba(255,255,255,.05);
+    }
+    .admin-btn {
+      width: 100%;
+      min-height: 48px;
+      background: linear-gradient(135deg, var(--gold), #f0cb82);
+      color: #111;
+      border: 0;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+      margin-top: 12px;
+    }
+    .admin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(216,164,74,.35);
+    }
+    .admin-btn.secondary {
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .admin-btn.logout {
+      background: rgba(255,59,48,.15);
+      color: rgb(255,99,88);
+      border: 1px solid rgba(255,59,48,.3);
+    }
+    .admin-btn.small {
+      width: auto;
+      min-height: 36px;
+      padding: 0 16px;
+      font-size: .88rem;
+      margin-top: 0;
+    }
+    .admin-btn.reset {
+      background: rgba(255,149,0,.15);
+      color: rgb(255,149,0);
+      border: 1px solid rgba(255,149,0,.3);
+    }
+    .error-message {
+      background: rgba(255,59,48,.15);
+      border: 1px solid rgba(255,59,48,.3);
+      color: rgb(255,99,88);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: .9rem;
+      display: none;
+    }
+    .error-message.show {
+      display: block;
+    }
+    .success-message {
+      background: rgba(52,199,89,.15);
+      border: 1px solid rgba(52,199,89,.3);
+      color: rgb(52,199,89);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: .9rem;
+      display: none;
+    }
+    .success-message.show {
+      display: block;
+    }
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .2s ease;
+      font-size: .88rem;
+    }
+    .tab-btn.active {
+      background: rgba(216,164,74,.15);
+      border-color: rgba(216,164,74,.3);
+      color: var(--gold);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .visitor-list {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 16px;
+    }
+    .visitor-item {
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      font-size: .88rem;
+    }
+    .visitor-item div {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    
+    .category-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+    }
+    .category-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .category-name {
+      font-weight: 600;
+    }
+    .category-count {
+      color: var(--muted);
+      font-size: .85rem;
+      background: rgba(255,255,255,.05);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .delete-category-btn {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,59,48,.2);
+      border: 1px solid rgba(255,59,48,.3);
+      border-radius: 50%;
+      color: rgb(255,99,88);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s ease;
+    }
+    .delete-category-btn:hover {
+      background: rgba(255,59,48,.3);
+      transform: scale(1.1);
+    }
+    .add-category-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .contact {
+      padding: 10px 0 64px;
+    }
+    .contact-box {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+    }
+    .contact-box h2 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+    .contact-box p {
+      margin: 0 auto 20px;
+      color: var(--muted);
+      max-width: 700px;
+    }
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta {
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+    .cta.primary {
+      background: linear-gradient(135deg, var(--gold), #f0cb82);
+      color: #111;
+    }
+    .cta.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(216,164,74,.3);
+    }
+    .cta.secondary {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .cta.secondary:hover {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(216,164,74,.28);
+    }
+    footer {
+      padding: 0 0 42px;
+      text-align: center;
+      color: #747783;
+      font-size: .94rem;
+    }
+    
+    @media (max-width: 1120px) {
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .detail-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .detail-image {
+        position: relative;
+        top: 0;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .add-category-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .products-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2.2rem; }
+      .hero { padding-top: 44px; }
+      .detail-title { font-size: 2rem; }
+      .detail-price { font-size: 2.4rem; }
+      .admin-container {
+        padding: 24px;
+      }
+      .tab-buttons {
+        flex-direction: column;
+      }
+      .tab-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-badge" onclick="openAdminPanel()" title="Admin Paneli">🔒</div>
+
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-container">
+      <div class="admin-header">
+        <h2 id="adminTitle">Admin Girişi</h2>
+        <button class="close-admin" onclick="closeAdminPanel()">×</button>
+      </div>
+
+      <div class="login-form active" id="loginForm">
+        <div class="form-group">
+          <label for="adminPassword">Şifre</label>
+          <input type="password" id="adminPassword" placeholder="Admin şifresini girin" onkeypress="if(event.key==='Enter') adminLogin()" autocomplete="current-password" />
+        </div>
+        <button class="admin-btn" onclick="adminLogin()">Giriş Yap</button>
+        <div class="error-message" id="loginError">Şifre yanlış!</div>
+      </div>
+
+      <div class="admin-content" id="adminContent">
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="switchTab('stats')">İstatistikler</button>
+          <button class="tab-btn" onclick="switchTab('categories')">Kategoriler</button>
+          <button class="tab-btn" onclick="switchTab('add')">Ürün Ekle</button>
+          <button class="tab-btn" onclick="switchTab('manage')">Yönet</button>
+        </div>
+
+        <div class="tab-content active" id="statsTab">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Toplam Ziyaretçi</div>
+              <div class="stat-value" id="totalVisitors">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Bugünkü Ziyaret</div>
+              <div class="stat-value" id="todayVisitors">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Toplam Ürün</div>
+              <div class="stat-value" id="totalProducts">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Toplam Kategori</div>
+              <div class="stat-value" id="totalCategories">0</div>
+            </div>
+          </div>
+          
+          <h3 style="margin: 24px 0 12px; font-size: 1.2rem;">Son Ziyaretçiler</h3>
+          <div class="visitor-list" id="visitorList"></div>
+        </div>
+
+        <div class="tab-content" id="categoriesTab">
+          <h3 style="margin: 0 0 16px; font-size: 1.2rem;">Yeni Kategori Ekle</h3>
+          <div class="add-category-form">
+            <input type="text" id="newCategoryKey" placeholder="Kategori Kodu (örn: oyuncak)" />
+            <input type="text" id="newCategoryName" placeholder="Kategori Adı (örn: Oyuncaklar)" />
+            <button class="admin-btn small" onclick="addCategory()">Ekle</button>
+          </div>
+          
+          <h3 style="margin: 24px 0 12px; font-size: 1.2rem;">Kategoriler</h3>
+          <p style="color: var(--muted); margin-bottom: 16px; font-size: .9rem;">Kategorileri silebilir veya yeni kategori ekleyebilirsiniz.</p>
+          <div id="categoryList"></div>
+          <div class="success-message" id="categorySuccess">İşlem başarılı!</div>
+        </div>
+
+        <div class="tab-content" id="addTab">
+          <div class="form-group">
+            <label for="productName">Ürün Adı</label>
+            <input type="text" id="productName" placeholder="Örn: Geometrik Vazo" />
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Kategori</label>
+            <select id="productCategory"></select>
+          </div>
+          <div class="form-group">
+            <label for="productPrice">Fiyat (₺)</label>
+            <input type="number" id="productPrice" placeholder="175" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="productImage">Görsel URL</label>
+            <input type="url" id="productImage" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="productDescription">Açıklama</label>
+            <textarea id="productDescription" placeholder="Ürün hakkında detaylı bilgi..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="productFeatures">Özellikler (Her satıra bir özellik)</label>
+            <textarea id="productFeatures" placeholder="Kolay Kurulum&#10;Modern Tasarım&#10;Dayanıklı Materyal"></textarea>
+          </div>
+          <button class="admin-btn" onclick="addProduct()">Ürün Ekle</button>
+          <div class="success-message" id="addSuccess">Ürün başarıyla eklendi!</div>
+        </div>
+
+        <div class="tab-content" id="manageTab">
+          <p style="color: var(--muted); margin-bottom: 16px;">Ürünleri silmek için aşağıdaki butona tıklayın.</p>
+          <button class="admin-btn secondary" onclick="toggleDeleteMode()">Silme Modunu Aç</button>
+          <button class="admin-btn reset" onclick="resetPassword()">🔑 Şifreyi Sıfırla</button>
+          <button class="admin-btn logout" onclick="adminLogout()">Çıkış Yap</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand" onclick="showHome()">
+        <span class="brand-mark"></span>
+        3D Ürünlerim
+      </div>
+      <nav class="nav-links">
+        <a onclick="showHome()">Ana Sayfa</a>
+        <a href="#products">Ürünler</a>
+        <a href="#contact">İletişim</a>
+      </nav>
+      <a class="nav-btn" href="https://instagram.com/kullaniciadin" target="_blank" rel="noopener noreferrer">İletişime Geç</a>
+    </div>
+  </nav>
+  
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="pill">Ürünlerimiz</div>
+      <h1>3D BASKI ÜRÜNLERİMİZ</h1>
+      <p>
+        Bastığımız ürünleri bu sayfada sade ve modern şekilde listeliyoruz.
+        Aradığın ürünü arama ve filtrelerden seçebilir, detaylar için ürünlere tıklayabilirsin.
+      </p>
+      <div class="toolbar">
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Ürün adı giriniz" />
+        </label>
+        <div class="filters" id="filterButtons"></div>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <section class="products" id="products">
+      <div class="container">
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="empty-state" id="emptyState">Bu aramaya uygun ürün bulunamadı.</div>
+      </div>
+    </section>
+
+    <section class="product-detail" id="productDetail">
+      <div class="container">
+        <button class="back-btn" onclick="showHome()">
+          ← Ürünlere Dön
+        </button>
+        <div class="detail-container">
+          <div class="detail-image">
+            <img id="detailImage" src="" alt="" />
+          </div>
+          <div class="detail-info">
+            <div class="detail-category" id="detailCategory"></div>
+            <h1 class="detail-title" id="detailTitle"></h1>
+            <p class="detail-description" id="detailDescription"></p>
+            <div class="detail-price" id="detailPrice"></div>
+            <div class="detail-price-unit">/ adet</div>
+            
+            <div class="detail-features">
+              <h3>Ürün Özellikleri</h3>
+              <div id="detailFeatures"></div>
+            </div>
+            
+            <button class="buy-btn" onclick="window.open('https://instagram.com/kullaniciadin', '_blank')">
+              🛒 Satın Al
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>İletişime Geç</h2>
+          <p>
+            Ürünler hakkında detaylı bilgi almak, özel tasarım taleplerinizi iletmek veya sipariş vermek için bizimle iletişime geçebilirsiniz.
+          </p>
+          <div class="contact-actions">
+            <a class="cta primary" href="https://instagram.com/kullaniciadin" target="_blank" rel="noopener noreferrer">Instagram'da İletişime Geç</a>
+            <a class="cta secondary" href="mailto:seninmailin@example.com">Mail Gönder</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">3D Baskı Ürünleri © 2024 - Tüm hakları saklıdır.</div>
+  </footer>
+  
+  <script>
+    'use strict';
+    
+    // ✅ ŞİFRE GÜVENLİĞİ - GitHub'da gözükmez!
+    function simpleHash(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return hash.toString(36);
+    }
+    
+    // İlk kurulumda şifre belirleme
+    function getPasswordHash() {
+      let hash = localStorage.getItem('admin_hash');
+      if (!hash) {
+        const password = prompt('🔐 İLK KURULUM\n\nAdmin şifrenizi belirleyin (Bu sadece bir kere sorulacak):');
+        if (password && password.length >= 6) {
+          hash = simpleHash(password);
+          localStorage.setItem('admin_hash', hash);
+          alert('✅ Şifre kaydedildi!\n\nArtık bu şifre ile giriş yapabilirsiniz.');
+        } else {
+          alert('⚠️ Şifre en az 6 karakter olmalıdır!');
+          return getPasswordHash();
+        }
+      }
+      return hash;
+    }
+    
+    // Şifre sıfırlama
+    function resetPassword() {
+      if (confirm('⚠️ Şifreyi sıfırlamak istediğinize emin misiniz?\n\nSayfa yenilenecek ve yeni şifre belirlemeniz istenecek.')) {
+        localStorage.removeItem('admin_hash');
+        localStorage.removeItem('loginAttempts');
+        localStorage.removeItem('lockoutTime');
+        alert('✅ Şifre sıfırlandı! Sayfa yenilenecek.');
+        location.reload();
+      }
+    }
+    
+    const MAX_LOGIN_ATTEMPTS = 3;
+    let loginAttempts = parseInt(localStorage.getItem('loginAttempts') || '0');
+    let lockoutTime = parseInt(localStorage.getItem('lockoutTime') || '0');
+    
+    // Kategoriler
+    let categories = {
+      'ev-dekorasyon': 'Ev Dekorasyonu',
+      'aksesuar': 'Aksesuarlar',
+      'figur': 'Figürler',
+      'oyun': 'Oyun Aksesuarları',
+      'stand': "Stand'lar",
+      'anahtarlik': 'Anahtarlıklar',
+      'ozel-tasarim': 'Özel Tasarım'
+    };
+    
+    // Ürünler
+    let products = [
+      {
+        id: 1,
+        name: "Geometrik Vazo",
+        category: "ev-dekorasyon",
+        price: 175,
+        image: "https://images.unsplash.com/photo-1567459169668-95d355371bda?auto=format&fit=crop&w=800&q=80",
+        description: "Modern ve şık tasarımlı geometrik vazo. Evinizdeki çiçeklerinizi en güzel şekilde sergilemek için tasarlandı.",
+        features: ["Kolay Kurulum & Kullanım", "Modern Tasarım", "Dayanıklı Materyal"]
+      },
+      {
+        id: 2,
+        name: "Kulaklık Askısı",
+        category: "aksesuar",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+        description: "Kulaklıklarınızı düzenli ve güvenli bir şekilde saklamak için tasarlanmış modern askı.",
+        features: ["Hafif & Sağlam", "Kolay Montaj", "Çeşitli Renkler"]
+      },
+      {
+        id: 3,
+        name: "Anime Figürü",
+        category: "figur",
+        price: 200,
+        image: "https://images.unsplash.com/photo-1601814933824-fd0b574dd592?auto=format&fit=crop&w=800&q=80",
+        description: "Sevdiğiniz anime karakterlerini 3D baskı teknolojisiyle hayata getiriyoruz.",
+        features: ["Yüksek Detay", "Boyama Seçeneği", "Özel Tasarım Yapılabilir"]
+      }
+    ];
+
+    let isLoggedIn = false;
+    let deleteMode = false;
+    let activeFilter = 'all';
+
+    // Ziyaretçi takibi
+    function trackVisitor() {
+      try {
+        const visitors = JSON.parse(localStorage.getItem('visitors') || '[]');
+        const today = new Date().toLocaleDateString('tr-TR');
+        
+        const visitorInfo = {
+          date: new Date().toLocaleString('tr-TR'),
+          dateOnly: today,
+          userAgent: navigator.userAgent,
+          platform: navigator.platform,
+          language: navigator.language,
+          screen: `${screen.width}x${screen.height}`,
+          timestamp: Date.now()
+        };
+        
+        visitors.push(visitorInfo);
+        if (visitors.length > 100) visitors.shift();
+        
+        localStorage.setItem('visitors', JSON.stringify(visitors));
+        updateStats();
+      } catch (e) {
+        console.error('Ziyaretçi takibi hatası:', e);
+      }
+    }
+
+    // İstatistikler
+    function updateStats() {
+      try {
+        const visitors = JSON.parse(localStorage.getItem('visitors') || '[]');
+        const today = new Date().toLocaleDateString('tr-TR');
+        const todayVisitors = visitors.filter(v => v.dateOnly === today);
+        
+        document.getElementById('totalVisitors').textContent = visitors.length;
+        document.getElementById('todayVisitors').textContent = todayVisitors.length;
+        document.getElementById('totalProducts').textContent = products.length;
+        document.getElementById('totalCategories').textContent = Object.keys(categories).length;
+        
+        const visitorList = document.getElementById('visitorList');
+        visitorList.innerHTML = '';
+        
+        const recentVisitors = visitors.slice(-10).reverse();
+        recentVisitors.forEach(visitor => {
+          const browserMatch = visitor.userAgent.match(/(Chrome|Firefox|Safari|Edge|Opera)/);
+          const browser = browserMatch ? browserMatch[1] : 'Bilinmiyor';
+          
+          const item = document.createElement('div');
+          item.className = 'visitor-item';
+          item.innerHTML = `
+            <strong>${visitor.date}</strong>
+            <div>🌐 ${browser} | 💻 ${visitor.platform} | 📱 ${visitor.screen}</div>
+          `;
+          visitorList.appendChild(item);
+        });
+      } catch (e) {
+        console.error('İstatistik hatası:', e);
+      }
+    }
+
+    // XSS koruması
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.toString().replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Kategori ekle
+    function addCategory() {
+      const key = document.getElementById('newCategoryKey').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const name = document.getElementById('newCategoryName').value.trim();
+      
+      if (!key || !name) {
+        alert('Lütfen tüm alanları doldurun!');
+        return;
+      }
+      
+      if (categories[key]) {
+        alert('Bu kategori zaten mevcut!');
+        return;
+      }
+      
+      categories[key] = name;
+      saveCategories();
+      renderCategoryList();
+      renderFilterButtons();
+      updateCategorySelect();
+      
+      document.getElementById('newCategoryKey').value = '';
+      document.getElementById('newCategoryName').value = '';
+      
+      showSuccessMessage('categorySuccess');
+    }
+
+    // Kategori sil
+    function deleteCategory(key) {
+      const productCount = products.filter(p => p.category === key).length;
+      
+      if (productCount > 0) {
+        if (!confirm(`Bu kategoride ${productCount} ürün var. Silmek istediğinize emin misiniz?`)) {
+          return;
+        }
+        
+        products.forEach(p => {
+          if (p.category === key) {
+            p.category = 'kategori-yok';
+          }
+        });
+        saveProducts();
+      }
+      
+      delete categories[key];
+      saveCategories();
+      renderCategoryList();
+      renderFilterButtons();
+      updateCategorySelect();
+      renderProducts();
+      
+      showSuccessMessage('categorySuccess');
+    }
+
+    // Kategori listesi
+    function renderCategoryList() {
+      const container = document.getElementById('categoryList');
+      container.innerHTML = '';
+      
+      Object.keys(categories).forEach(key => {
+        const productCount = products.filter(p => p.category === key).length;
+        
+        const item = document.createElement('div');
+        item.className = 'category-item';
+        item.innerHTML = `
+          <div class="category-info">
+            <span class="category-name">${escapeHtml(categories[key])}</span>
+            <span class="category-count">${productCount} ürün</span>
+          </div>
+          <button class="delete-category-btn" onclick="deleteCategory('${key}')">×</button>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // Filtre butonları
+    function renderFilterButtons() {
+      const container = document.getElementById('filterButtons');
+      container.innerHTML = '<button class="filter active" data-filter="all">Tümü</button>';
+      
+      Object.keys(categories).forEach(key => {
+        const btn = document.createElement('button');
+        btn.className = 'filter';
+        btn.dataset.filter = key;
+        btn.textContent = categories[key];
+        container.appendChild(btn);
+      });
+      
+      const filterButtons = container.querySelectorAll('.filter');
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          filterButtons.forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          activeFilter = button.dataset.filter;
+          applyFilters();
+        });
+      });
+    }
+
+    // Kategori select
+    function updateCategorySelect() {
+      const select = document.getElementById('productCategory');
+      select.innerHTML = '';
+      
+      Object.keys(categories).forEach(key => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = categories[key];
+        select.appendChild(option);
+      });
+    }
+
+    // Veri yükle
+    function loadData() {
+      try {
+        const savedProducts = localStorage.getItem('products');
+        if (savedProducts) {
+          products = JSON.parse(savedProducts);
+        }
+        
+        const savedCategories = localStorage.getItem('categories');
+        if (savedCategories) {
+          categories = JSON.parse(savedCategories);
+        }
+        
+        renderProducts();
+        renderFilterButtons();
+        updateCategorySelect();
+        renderCategoryList();
+      } catch (e) {
+        console.error('Veri yükleme hatası:', e);
+      }
+    }
+
+    // Kaydet
+    function saveProducts() {
+      try {
+        localStorage.setItem('products', JSON.stringify(products));
+      } catch (e) {
+        console.error('Ürün kaydetme hatası:', e);
+        alert('Ürünler kaydedilemedi!');
+      }
+    }
+
+    function saveCategories() {
+      try {
+        localStorage.setItem('categories', JSON.stringify(categories));
+      } catch (e) {
+        console.error('Kategori kaydetme hatası:', e);
+      }
+    }
+
+    // Ürün render
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+      
+      products.forEach(product => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.dataset.name = product.name.toLowerCase();
+        card.dataset.category = product.category;
+        card.dataset.id = product.id;
+        
+        const categoryName = escapeHtml(categories[product.category] || 'Kategori Yok');
+        
+        card.innerHTML = `
+          <button class="delete-btn" onclick="deleteProduct(${product.id}, event)">×</button>
+          <div class="product-media" onclick="showProductDetail(${product.id})">
+            <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
+            <div class="product-logo">Ürün Görseli</div>
+          </div>
+          <div class="product-body" onclick="showProductDetail(${product.id})">
+            <div class="product-category">${categoryName}</div>
+            <h3 class="product-title">${escapeHtml(product.name)}</h3>
+            <div class="product-row">
+              <div class="price-wrap">
+                <div class="price">₺${product.price}</div>
+                <div class="unit">/ adet</div>
+              </div>
+              <span class="arrow-btn">→</span>
+            </div>
+          </div>
+        `;
+        
+        grid.appendChild(card);
+      });
+      
+      applyFilters();
+      updateStats();
+    }
+
+    // Admin Panel
+    function openAdminPanel() {
+      if (lockoutTime > Date.now()) {
+        const remainingTime = Math.ceil((lockoutTime - Date.now()) / 60000);
+        alert(`Çok fazla hatalı deneme! ${remainingTime} dakika sonra tekrar deneyin.`);
+        return;
+      }
+      
+      document.getElementById('adminPanel').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      updateStats();
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanel').classList.remove('active');
+      document.getElementById('loginError').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // ✅ GÜVENLİ LOGİN - Şifre GitHub'da yok!
+    function adminLogin() {
+      if (lockoutTime > Date.now()) {
+        const remainingTime = Math.ceil((lockoutTime - Date.now()) / 60000);
+        alert(`Hesap kilitli! ${remainingTime} dakika sonra tekrar deneyin.`);
+        return;
+      }
+      
+      const password = document.getElementById('adminPassword').value;
+      const passwordHash = simpleHash(password);
+      const ADMIN_PASSWORD_HASH = getPasswordHash();
+      
+      if (passwordHash === ADMIN_PASSWORD_HASH) {
+        isLoggedIn = true;
+        loginAttempts = 0;
+        localStorage.setItem('loginAttempts', '0');
+        document.getElementById('loginForm').classList.remove('active');
+        document.getElementById('adminContent').classList.add('active');
+        document.getElementById('adminTitle').textContent = 'Admin Paneli';
+        document.getElementById('adminPassword').value = '';
+        updateStats();
+      } else {
+        loginAttempts++;
+        localStorage.setItem('loginAttempts', loginAttempts.toString());
+        
+        if (loginAttempts >= MAX_LOGIN_ATTEMPTS) {
+          lockoutTime = Date.now() + (30 * 60 * 1000);
+          localStorage.setItem('lockoutTime', lockoutTime.toString());
+          localStorage.setItem('loginAttempts', '0');
+          alert('Çok fazla hatalı deneme! Hesap 30 dakika kilitlendi.');
+          closeAdminPanel();
+          return;
+        }
+        
+        const errorMsg = document.getElementById('loginError');
+        errorMsg.textContent = `Şifre yanlış! ${MAX_LOGIN_ATTEMPTS - loginAttempts} deneme hakkınız kaldı.`;
+        errorMsg.classList.add('show');
+        
+        setTimeout(() => {
+          errorMsg.classList.remove('show');
+        }, 3000);
+      }
+    }
+
+    function adminLogout() {
+      isLoggedIn = false;
+      deleteMode = false;
+      document.body.classList.remove('admin-mode');
+      document.getElementById('loginForm').classList.add('active');
+      document.getElementById('adminContent').classList.remove('active');
+      document.getElementById('adminTitle').textContent = 'Admin Girişi';
+      closeAdminPanel();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      const tabs = ['stats', 'categories', 'add', 'manage'];
+      const index = tabs.indexOf(tab);
+      document.querySelectorAll('.tab-btn')[index].classList.add('active');
+      document.getElementById(tab + 'Tab').classList.add('active');
+      
+      if (tab === 'stats') {
+        updateStats();
+      } else if (tab === 'categories') {
+        renderCategoryList();
+      }
+    }
+
+    function addProduct() {
+      const name = document.getElementById('productName').value.trim();
+      const category = document.getElementById('productCategory').value;
+      const price = document.getElementById('productPrice').value;
+      const image = document.getElementById('productImage').value.trim();
+      const description = document.getElementById('productDescription').value.trim();
+      const features = document.getElementById('productFeatures').value.split('\n').filter(f => f.trim());
+
+      if (!name || !price || !image || !description) {
+        alert('Lütfen tüm alanları doldurun!');
+        return;
+      }
+
+      const newProduct = {
+        id: Date.now(),
+        name,
+        category,
+        price: parseInt(price),
+        image,
+        description,
+        features
+      };
+
+      products.push(newProduct);
+      saveProducts();
+      renderProducts();
+
+      document.getElementById('productName').value = '';
+      document.getElementById('productPrice').value = '';
+      document.getElementById('productImage').value = '';
+      document.getElementById('productDescription').value = '';
+      document.getElementById('productFeatures').value = '';
+
+      showSuccessMessage('addSuccess');
+    }
+
+    function toggleDeleteMode() {
+      deleteMode = !deleteMode;
+      if (deleteMode) {
+        document.body.classList.add('admin-mode');
+        alert('Silme modu aktif! Ürün kartlarındaki × butonuna tıklayarak silebilirsiniz.');
+      } else {
+        document.body.classList.remove('admin-mode');
+      }
+    }
+
+    function deleteProduct(id, event) {
+      event.stopPropagation();
+      if (!deleteMode) return;
+      
+      if (confirm('Bu ürünü silmek istediğinize emin misiniz?')) {
+        products = products.filter(p => p.id !== id);
+        saveProducts();
+        renderProducts();
+      }
+    }
+
+    function showSuccessMessage(id) {
+      const msg = document.getElementById(id);
+      msg.classList.add('show');
+      setTimeout(() => {
+        msg.classList.remove('show');
+      }, 3000);
+    }
+
+    // Filtreleme
+    const searchInput = document.getElementById('searchInput');
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilters() {
+      const searchValue = searchInput.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.product-card');
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name;
+        const category = card.dataset.category;
+        const matchesSearch = name.includes(searchValue);
+        const matchesCategory = activeFilter === 'all' || category === activeFilter;
+        const isVisible = matchesSearch && matchesCategory;
+        card.classList.toggle('hidden', !isVisible);
+        if (isVisible) visibleCount += 1;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    // Ürün Detay
+    function showProductDetail(id) {
+      if (deleteMode) return;
+      
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      const categoryName = escapeHtml(categories[product.category] || 'Kategori Yok');
+
+      document.getElementById('detailTitle').textContent = product.name;
+      document.getElementById('detailCategory').textContent = categoryName;
+      document.getElementById('detailPrice').textContent = '₺' + product.price + ',00';
+      document.getElementById('detailImage').src = product.image;
+      document.getElementById('detailImage').alt = product.name;
+      document.getElementById('detailDescription').textContent = product.description;
+
+      const featuresContainer = document.getElementById('detailFeatures');
+      featuresContainer.innerHTML = '';
+      product.features.forEach(feature => {
+        const featureItem = document.createElement('div');
+        featureItem.className = 'feature-item';
+        featureItem.innerHTML = `
+          <div class="feature-icon">✓</div>
+          <span>${escapeHtml(feature)}</span>
+        `;
+        featuresContainer.appendChild(featureItem);
+      });
+
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('products').classList.add('hidden');
+      document.getElementById('productDetail').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      document.getElementById('home').style.display = 'block';
+      document.getElementById('products').classList.remove('hidden');
+      document.getElementById('productDetail').classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Klavye navigasyonu
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('adminPanel').classList.contains('active')) {
+          closeAdminPanel();
+        } else if (document.getElementById('productDetail').classList.contains('active')) {
+          showHome();
+        }
+      }
+    });
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      trackVisitor();
+      
+      // XSS koruması
+      const inputs = document.querySelectorAll('input, textarea');
+      inputs.forEach(input => {
+        input.addEventListener('input', (e) => {
+          e.target.value = e.target.value.replace(/<script[^>]*>.*?<\/script>/gi, '');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
